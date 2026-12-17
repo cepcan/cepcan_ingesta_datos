@@ -8,17 +8,29 @@ macro-paths: ["macros"]
 clean-targets:
   - "target"
   - "dbt_packages"
-
 seeds:
   # Builds seeds into '<your_schema_name>_raw'
   cepcan:
     +schema: raw
 
+flags:
+  use_catalogs_v2: true
+
 models:
   cepcan:
-    +static_analysis: strict
-    # Materialize staging models as views, and marts as tables
-    staging:
-      +materialized: view
-    marts:
-      +materialized: table
+    aipnet:
+      bronze:
+        +enabled: true
+        +materialized: table
+        +schema: bronze
+        +tags: ['bronze']
+        +docs:
+          node_color: '#CD7F32'
+      silver:
+        +enabled: true
+        +materialized: table
+        +catalog_name: lakekeeper_catalog
+        +schema: aipnet
+        +tags: ['silver']
+        +docs:
+          node_color: 'silver'

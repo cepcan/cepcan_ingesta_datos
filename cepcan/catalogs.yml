@@ -1,0 +1,9 @@
+catalogs:
+  - name: lakekeeper_catalog
+    type: iceberg_rest
+    table_format: iceberg
+    config:
+      duckdb:
+        warehouse: cepcan
+        endpoint: "https://iceberg.cepcan.org/catalog"
+        secret: iceberg_token

@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: s3_aipnet
+    database: cepcan
+    tables:
+      - name: 4-digit-hs02
+        config:
+          external_location: "s3://cepcan-raw/aipnet/4-digit-hs02.csv"
+      #- name: nl_municipalities
+      #  config:
+      #    external_location: "seeds/gemeente_2025.geojson"
