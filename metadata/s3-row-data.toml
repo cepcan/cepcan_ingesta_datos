@@ -1,0 +1,4 @@
+[aipnet]
+file_name = "AIPNET_Data_Pack_20241204.xlsx"
+s3_filename = "aipnet_data_pack_20241204.xlsx"
+s3_prexif = "aipnet"
