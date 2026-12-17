@@ -7,6 +7,8 @@ import tomllib
 import boto3
 from botocore.client import Config
 from pathlib import Path
+import io
+import pandas as pd
 
 s3 = boto3.client(
  's3',
@@ -24,6 +26,7 @@ with open("metadata/s3-row-data.toml", "rb") as f:
 
 # Upload File 
 FP = Path('.')
+
 s3.upload_file(
     str(FP / "datos" / data["aipnet"]["file_name"]), 
     bucket_name, 
@@ -31,3 +34,23 @@ s3.upload_file(
 )
 
 print('File uploaded.')
+
+with pd.ExcelFile(FP / "datos" / data["aipnet"]["file_name"]) as xls:
+    for sheet, sheet_fn in data["aipnet"]["sheets"].items():
+        df = pd.read_excel(xls, sheet)
+        with io.StringIO() as csv_buffer:
+            df.to_csv(csv_buffer, index=False)
+
+            response = s3.put_object(
+                Bucket=bucket_name, 
+                Key= str(FP / data["aipnet"]["s3_prexif"] / f"{sheet_fn}.csv"), 
+                Body=csv_buffer.getvalue()
+            )
+
+            status = response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+
+            if status == 200:
+                print(f"Successful {sheet_fn} S3 put_object response. Status - {status}")
+            else:
+                print(f"Unsuccessful {sheet_fn} S3 put_object response. Status - {status}")
+

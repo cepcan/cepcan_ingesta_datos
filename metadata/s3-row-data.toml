@@ -2,3 +2,4 @@
 file_name = "AIPNET_Data_Pack_20241204.xlsx"
 s3_filename = "aipnet_data_pack_20241204.xlsx"
 s3_prexif = "aipnet"
+sheets = {'1a. Node List 6-digit HS02' = 'node-list-6-digit-hs02', '2a.  6-digit HS02' = '6-digit-hs02', '2b. 6-digit HS07' = '6-digit-hs07', '2c. 6-digit HS12'= '6-digit-hs12','2d. 6-digit HS17' = '6-digit-hs17','2e. 6-digit HS22' = '6-digit-hs22','3a. 4-digit HS02' = '4-digit-hs02','3b. 4-digit HS07' = '4-digit-hs07','3c. 4-digit HS12' = '4-digit-hs12','3d. 4-digit HS17' = '4-digit-hs17','3e. 4-digit HS22' = '4-digit-hs22'}
